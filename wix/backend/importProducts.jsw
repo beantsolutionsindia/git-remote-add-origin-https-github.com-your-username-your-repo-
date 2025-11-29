@@ -1,0 +1,29 @@
+// backend/importProducts.jsw
+import wixData from 'wix-data';
+import {fetch} from 'wix-fetch';
+
+export async function importProductsFromJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch JSON: ' + res.status);
+  const products = await res.json();
+  const results = [];
+  for (const p of products) {
+    const item = {
+      title: p.name,
+      name: p.name,
+      short: p.short,
+      desc: p.desc,
+      category: p.category,
+      sku: p.sku,
+      price: p.price,
+      currency: p.currency
+    };
+    try {
+      const inserted = await wixData.insert('Products', item);
+      results.push({id: inserted._id, name: inserted.name, success: true});
+    } catch (err) {
+      results.push({name: p.name, success: false, error: err.message});
+    }
+  }
+  return results;
+}

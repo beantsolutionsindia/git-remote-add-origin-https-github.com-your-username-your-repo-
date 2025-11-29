@@ -1,0 +1,16 @@
+
+// Frontend snippet to call importProductsFromJSON (place this in a page code)
+import {importProductsFromJSON} from 'backend/importProducts.jsw';
+
+$w.onReady(function() {
+  $w('#importButton').onClick(async () => {
+    try {
+      $w('#statusText').text = 'Importing...';
+      const results = await importProductsFromJSON('https://your-cdn.com/products.json');
+      $w('#statusText').text = 'Imported: ' + results.filter(r=>r.success).length + '/' + results.length;
+      console.log(results);
+    } catch (err) {
+      $w('#statusText').text = 'Import failed: ' + err.message;
+    }
+  });
+});

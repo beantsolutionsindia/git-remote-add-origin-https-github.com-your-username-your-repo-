@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HENEX — Product Catalog (Demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">HENEX<span class="dot">.</span></a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#products">Products</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Reliable Barcode & IoT Hardware</h1>
+          <p>High-performance barcode scanners, modules and retail solutions — engineered for enterprise use.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#products">Browse Products</a>
+            <a class="btn ghost" href="#contact">Get Quote</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="assets/hero-placeholder.jpg" alt="Product lineup">
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="products container">
+      <h2>Featured Products</h2>
+      <p class="muted">Selected barcode scanners and modules</p>
+
+      <div class="product-grid" id="productGrid">
+        <!-- JS will render product cards here -->
+      </div>
+    </section>
+
+    <!-- Solutions -->
+    <section id="solutions" class="container solutions">
+      <h2>Industry Solutions</h2>
+      <div class="solutions-grid">
+        <article>
+          <h3>Retail POS</h3>
+          <p>Integrated scanner + POS solutions for retail checkouts and inventory.</p>
+        </article>
+        <article>
+          <h3>Warehouse & Logistics</h3>
+          <p>Rugged wireless scanners and long-range readers for supply chains.</p>
+        </article>
+        <article>
+          <h3>Healthcare</h3>
+          <p>Labeling and specimen tracking hardware that meets medical workflows.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- News/Updates -->
+    <section id="news" class="container news">
+      <h2>News & Announcements</h2>
+      <ul class="news-list" id="newsList">
+        <li><strong>New 2D scanner launched</strong> — compact handheld 2D reader with Bluetooth.</li>
+        <li><strong>English site update</strong> — international content available soon.</li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container contact">
+      <h2>Contact Us</h2>
+      <div class="contact-grid">
+        <form id="contactForm" class="contact-form">
+          <label>
+            Name
+            <input name="name" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn">Send Message</button>
+            <div id="formMessage" class="form-message" aria-live="polite"></div>
+          </div>
+        </form>
+
+        <div class="contact-info">
+          <h3>Office</h3>
+          <p>Guangzhou, China</p>
+          <p>Email: <a href="mailto:overseas@henex.cn">overseas@henex.cn</a></p>
+          <p>Phone: +86-20-89859807</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> HENEX-style demo</div>
+      <div class="social">
+        <a href="#" aria-label="facebook">FB</a>
+        <a href="#" aria-label="linkedin">IN</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product modal (hidden) -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="modalClose" class="modal-close" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</body>
+</html>
